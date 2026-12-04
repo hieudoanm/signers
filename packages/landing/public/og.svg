@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0b1220"/>
+  <rect x="80" y="80" width="1040" height="470" rx="24" fill="#111827" stroke="#1f2937"/>
+  <g transform="translate(480,150)">
+    <rect width="240" height="330" rx="16" fill="#030712"/>
+    <path d="M40 30c-8 0-14 6-14 14v200c0 8 6 14 14 14h20V30h-20z" fill="#34d399"/>
+    <path d="M110 30c-8 0-14 6-14 14v200c0 8 6 14 14 14h20V30h-20z" fill="#34d399" opacity="0.75"/>
+    <path d="M180 30c-8 0-14 6-14 14v200c0 8 6 14 14 14h20V30h-20z" fill="#34d399" opacity="0.5"/>
+    <circle cx="120" cy="290" r="10" fill="#fbbf24"/>
+  </g>
+  <text x="600" y="560" text-anchor="middle" font-family="monospace" font-size="44" fill="#e5e7eb">signers — ASL alphabet recognition</text>
+  <text x="600" y="600" text-anchor="middle" font-family="monospace" font-size="24" fill="#9ca3af">24 letters · 123 features · Python + Rust data contract</text>
+</svg>

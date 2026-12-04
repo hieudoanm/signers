@@ -1,0 +1,9 @@
+# signers
+
+> Open-source American Sign Language alphabet recogniser: MediaPipe hand
+> landmarks → shared Python/Rust dataset contract → classifier → ONNX export
+> → realtime webcam inference.
+
+- Site: https://hieudoanm.github.io/signers/
+- Source: https://github.com/hieudoanm/signers
+- License: MIT

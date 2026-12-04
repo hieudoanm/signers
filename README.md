@@ -28,11 +28,11 @@ extraction stage:
 
 - **Labels** — 24 static ASL fingerspelling letters `A–I`, `K–Y`
   (`J` and `Z` are dynamic signs — motion is the signal — and excluded).
-- **Features** — 123 floats per sample:
+- **Features** — 126 floats per sample:
   - 21 MediaPipe hand landmarks × 3 coordinates, each expressed relative to
     the wrist and divided by the wrist→middle-MCP distance (scale- and
     position-invariant);
-  - 20 hand connections × 3 bone vectors.
+  - 21 hand connections × 3 bone vectors.
 - **CSV** — `FEATURE_COUNT` feature columns followed by one label column.
 
 Keep the Python and Rust crates in sync — they are the contract.

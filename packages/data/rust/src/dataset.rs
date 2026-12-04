@@ -8,6 +8,7 @@ use std::fs;
 use std::io;
 use std::path::Path;
 
+use crate::labels::LABELS;
 use crate::schema::FEATURE_COUNT;
 
 /// One extracted sign sample.
@@ -50,10 +51,17 @@ pub fn load_csv(path: impl AsRef<Path>) -> io::Result<Vec<LandmarkSample>> {
                 )
             })?);
         }
-        samples.push(LandmarkSample {
-            features,
-            label: cols[FEATURE_COUNT].trim().to_string(),
-        });
+        let label = cols[FEATURE_COUNT].trim().to_string();
+        if !LABELS.contains(&label.as_str()) {
+            if samples.is_empty() {
+                continue; // header row ("0,…,126" or "f0,…,label")
+            }
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidData,
+                format!("row {}: unknown label {label:?}", row_no + 1),
+            ));
+        }
+        samples.push(LandmarkSample { features, label });
     }
     Ok(samples)
 }

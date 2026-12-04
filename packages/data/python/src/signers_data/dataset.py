@@ -12,7 +12,10 @@ import csv
 from dataclasses import dataclass
 from pathlib import Path
 
+from signers_data.labels import LABELS
 from signers_data.schema import FEATURE_COUNT
+
+_KNOWN_LABELS = frozenset(LABELS)
 
 
 @dataclass(frozen=True)
@@ -42,9 +45,13 @@ def load_csv(path: str | Path) -> list[LandmarkSample]:
             try:
                 features = tuple(float(v) for v in row[:FEATURE_COUNT])
             except ValueError:
-                if row_no == 1:
+                if not samples:
                     continue  # header row ("f0,...,label")
                 raise ValueError(f"{path}:{row_no}: non-numeric feature") from None
             label = row[FEATURE_COUNT].strip()
+            if label not in _KNOWN_LABELS:
+                if not samples:
+                    continue  # header row ("0,…,126" or "f0,…,label")
+                raise ValueError(f"{path}:{row_no}: unknown label {label!r}")
             samples.append(LandmarkSample(features=features, label=label))
     return samples

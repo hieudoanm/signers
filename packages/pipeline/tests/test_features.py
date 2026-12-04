@@ -23,7 +23,7 @@ def _hand() -> list[SimpleNamespace]:
 
 def test_feature_count_and_layout() -> None:
     feats = extract_features(_hand())
-    assert len(feats) == FEATURE_COUNT == 123
+    assert len(feats) == FEATURE_COUNT == 126
     # First 63 are wrist-normalised landmark coords; wrist maps to 0.
     assert feats[0] == pytest.approx(0.0)
     assert feats[1] == pytest.approx(0.0)
@@ -46,7 +46,7 @@ def test_scale_and_translation_invariance() -> None:
 
 
 def test_connections_cover_all_landmarks() -> None:
-    assert len(HAND_CONNECTIONS) == 20
+    assert len(HAND_CONNECTIONS) == 21
     used = {i for pair in HAND_CONNECTIONS for i in pair}
     assert used == set(range(N_LANDMARKS))
 

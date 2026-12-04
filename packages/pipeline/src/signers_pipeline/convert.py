@@ -11,6 +11,7 @@ from pathlib import Path
 
 import joblib
 import numpy as np
+from signers_data import FEATURE_COUNT
 from skl2onnx import to_onnx
 
 
@@ -20,7 +21,7 @@ def run(
     opset: int = 12,
 ) -> Path:
     model = joblib.load(model_path)
-    n_features = int(getattr(model, "n_features_in_", 123))
+    n_features = int(getattr(model, "n_features_in_", FEATURE_COUNT))
     X_sample = np.zeros((1, n_features), dtype=np.float32)
 
     onnx_model = to_onnx(model, X_sample, target_opset=opset)

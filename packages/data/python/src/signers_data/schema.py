@@ -14,6 +14,6 @@ column. The floats are, in order:
 from signers_data.labels import LABELS
 
 N_LANDMARKS = 21
-N_CONNECTIONS = 20
-FEATURE_COUNT = N_LANDMARKS * 3 + N_CONNECTIONS * 3  # 63 + 60 = 123
+N_CONNECTIONS = 21
+FEATURE_COUNT = N_LANDMARKS * 3 + N_CONNECTIONS * 3  # 63 + 63 = 126
 LABEL_COUNT = len(LABELS)

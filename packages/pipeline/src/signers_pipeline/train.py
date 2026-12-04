@@ -1,6 +1,6 @@
 """Stage 2 — train: ``landmarks.csv`` → ``sign_model.pkl``.
 
-RandomForestClassifier on the 123-feature vectors, stratified train/test
+RandomForestClassifier on the 126-feature vectors, stratified train/test
 split, accuracy + classification report, model persisted with joblib.
 """
 

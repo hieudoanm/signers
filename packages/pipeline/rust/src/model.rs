@@ -41,8 +41,8 @@ impl ModelFile {
 
     /// Predict the label for one feature vector.
     pub fn predict(&self, features: &[f32]) -> Result<String, String> {
-        let x = DenseMatrix::from_2d_vec(vec![features.to_vec()])
-            .map_err(|e| e.to_string())?;
+        let rows = vec![features.to_vec()];
+        let x = DenseMatrix::from_2d_vec(&rows).map_err(|e| e.to_string())?;
         let y = self.forest.predict(&x).map_err(|e| e.to_string())?;
         let idx = *y.first().ok_or("empty prediction")? as usize;
         self.classes
@@ -93,24 +93,30 @@ pub fn train(
     }
 
     let make_xy = |idxs: &[usize]| -> (DenseMatrix<f32>, Vec<u32>) {
-        let x = DenseMatrix::from_2d_vec(
-            idxs.iter().map(|&i| enc[i].0.clone()).collect(),
-        )
-        .expect("dense matrix");
+        let rows: Vec<Vec<f32>> = idxs.iter().map(|&i| enc[i].0.clone()).collect();
+        let x = DenseMatrix::from_2d_vec(&rows).expect("dense matrix");
         let y = idxs.iter().map(|&i| enc[i].1).collect();
         (x, y)
     };
     let (x_train, y_train) = make_xy(&train_idx);
     let (x_test, y_test) = make_xy(&test_idx);
 
+    // Consider all features at each split — the dataset is small (126
+    // features) and dense, so the sqrt(p) default costs accuracy for
+    // no meaningful decorrelation benefit.
     let params = RandomForestClassifierParameters::default()
         .with_n_trees(n_trees)
+        .with_m(FEATURE_COUNT)
         .with_seed(seed);
     let forest = RandomForestClassifier::fit(&x_train, &y_train, params)
         .map_err(|e| format!("fit failed: {e}"))?;
 
     let y_hat = forest.predict(&x_test).map_err(|e| e.to_string())?;
-    let correct = y_hat.iter().zip(y_test.iter()).filter(|(a, b)| a == b).count();
+    let correct = y_hat
+        .iter()
+        .zip(y_test.iter())
+        .filter(|(a, b)| a == b)
+        .count();
     let accuracy = correct as f64 / y_test.len().max(1) as f64;
 
     Ok((

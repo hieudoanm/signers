@@ -16,6 +16,11 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("extract", help="dataset images → landmarks.csv")
     p.add_argument("--dataset", default="dataset", help="image dir (LABEL/*.jpg)")
     p.add_argument("--output", default="landmarks.csv", help="output CSV path")
+    p.add_argument(
+        "--landmarker",
+        default="models/hand_landmarker.task",
+        help="hand_landmarker.task model path",
+    )
 
     p = sub.add_parser("train", help="landmarks.csv → sign_model.pkl")
     p.add_argument("--csv", default="landmarks.csv", dest="csv_path")
@@ -27,6 +32,11 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("test", help="webcam realtime inference")
     p.add_argument("--model", default="models/sign_model.pkl")
     p.add_argument("--camera", type=int, default=0)
+    p.add_argument(
+        "--landmarker",
+        default="models/hand_landmarker.task",
+        help="hand_landmarker.task model path",
+    )
 
     p = sub.add_parser("convert", help="sign_model.pkl → model.onnx")
     p.add_argument("--model", default="models/sign_model.pkl")
@@ -42,7 +52,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.stage == "extract":
         from signers_pipeline import extract
 
-        extract.run(args.dataset, args.output)
+        extract.run(args.dataset, args.output, model_path=args.landmarker)
     elif args.stage == "train":
         from signers_pipeline import train
 
@@ -56,7 +66,9 @@ def main(argv: list[str] | None = None) -> int:
     elif args.stage == "test":
         from signers_pipeline import realtime
 
-        realtime.run(args.model, camera=args.camera)
+        realtime.run(
+            args.model, camera=args.camera, landmarker_path=args.landmarker
+        )
     elif args.stage == "convert":
         from signers_pipeline import convert
 

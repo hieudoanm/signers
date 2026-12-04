@@ -4,12 +4,12 @@ Pure Python — no MediaPipe import — so the transform is unit-testable and
 reusable by every stage. Each landmark only needs ``.x``/``.y``/``.z``
 attributes (MediaPipe ``NormalizedLandmark`` satisfies this).
 
-Output layout (123 floats, matching `signers_data.FEATURE_COUNT`):
+Output layout (126 floats, matching `signers_data.FEATURE_COUNT`):
 
 1. 21 landmarks × 3 — mirrored in X (``x → 1 − x`` to match webcam
    mirroring), expressed relative to the wrist (landmark 0) and divided by
    the wrist→middle-finger-MCP (landmark 9) distance.
-2. 20 hand connections × 3 — raw bone vectors between connected
+2. 21 hand connections × 3 — raw bone vectors between connected
    (mirrored) landmarks.
 """
 
@@ -28,13 +28,15 @@ class LandmarkLike(Protocol):
     z: float
 
 
-# MediaPipe HAND_CONNECTIONS for the 21-landmark hand model.
+# MediaPipe's 21-edge hand skeleton. The order is the frozenset iteration
+# order produced by mediapipe 0.10.x `solutions.hands.HAND_CONNECTIONS` —
+# pinned here (rather than read from MediaPipe) because the existing
+# `landmarks.csv` and `sign_model.pkl` were generated with it, and the
+# tasks API (mediapipe >= 1.0) exposes connections in a different order.
 HAND_CONNECTIONS: tuple[tuple[int, int], ...] = (
-    (0, 1), (1, 2), (2, 3), (3, 4),
-    (0, 5), (5, 6), (6, 7), (7, 8),
-    (5, 9), (9, 10), (10, 11), (11, 12),
-    (9, 13), (13, 14), (14, 15), (15, 16),
-    (13, 17), (17, 18), (18, 19), (19, 20),
+    (3, 4), (0, 5), (17, 18), (0, 17), (13, 14), (13, 17), (18, 19), (5, 6),
+    (5, 9), (14, 15), (0, 1), (9, 10), (1, 2), (9, 13), (10, 11), (19, 20),
+    (6, 7), (15, 16), (2, 3), (11, 12), (7, 8),
 )
 
 assert len(HAND_CONNECTIONS) == N_CONNECTIONS
@@ -49,7 +51,7 @@ def _distance(a: Sequence[float], b: Sequence[float]) -> float:
 
 
 def extract_features(landmarks: Sequence[LandmarkLike]) -> list[float]:
-    """Convert 21 hand landmarks into the 123-float feature vector."""
+    """Convert 21 hand landmarks into the 126-float feature vector."""
     if len(landmarks) != N_LANDMARKS:
         raise ValueError(f"expected {N_LANDMARKS} landmarks, got {len(landmarks)}")
 

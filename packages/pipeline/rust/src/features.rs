@@ -2,28 +2,46 @@
 //!
 //! Identical transform to the Python side: mirror X, express each of the
 //! 21 landmarks relative to the wrist and divide by the wrist→middle-MCP
-//! distance, then append the 20 hand-connection bone vectors. Output is
-//! `signers_data::schema::FEATURE_COUNT` (123) floats.
+//! distance, then append the 21 hand-connection bone vectors. Output is
+//! `signers_data::schema::FEATURE_COUNT` (126) floats.
 
 use signers_data::schema::{FEATURE_COUNT, N_CONNECTIONS, N_LANDMARKS};
 
 /// A landmark as `(x, y, z)` — matches MediaPipe's normalized coords.
 pub type Landmark = (f32, f32, f32);
 
-/// MediaPipe HAND_CONNECTIONS for the 21-landmark hand model.
+/// MediaPipe's 21-edge hand skeleton, in the same pinned order as the
+/// Python `features::HAND_CONNECTIONS` (mediapipe 0.10.x frozenset order —
+/// required for compatibility with the existing `landmarks.csv`).
 pub const HAND_CONNECTIONS: [(usize, usize); N_CONNECTIONS] = [
-    (0, 1), (1, 2), (2, 3), (3, 4),
-    (0, 5), (5, 6), (6, 7), (7, 8),
-    (5, 9), (9, 10), (10, 11), (11, 12),
-    (9, 13), (13, 14), (14, 15), (15, 16),
-    (13, 17), (17, 18), (18, 19), (19, 20),
+    (3, 4),
+    (0, 5),
+    (17, 18),
+    (0, 17),
+    (13, 14),
+    (13, 17),
+    (18, 19),
+    (5, 6),
+    (5, 9),
+    (14, 15),
+    (0, 1),
+    (9, 10),
+    (1, 2),
+    (9, 13),
+    (10, 11),
+    (19, 20),
+    (6, 7),
+    (15, 16),
+    (2, 3),
+    (11, 12),
+    (7, 8),
 ];
 
 fn distance(a: Landmark, b: Landmark) -> f32 {
     ((a.0 - b.0).powi(2) + (a.1 - b.1).powi(2) + (a.2 - b.2).powi(2)).sqrt()
 }
 
-/// Convert 21 hand landmarks into the 123-float feature vector.
+/// Convert 21 hand landmarks into the 126-float feature vector.
 ///
 /// Returns an error on the wrong landmark count or a degenerate hand
 /// (wrist and middle-MCP at the same position).
@@ -68,10 +86,14 @@ mod tests {
         // Plausible hand: wrist low, fingers extending +y.
         let mut pts = vec![(0.5f32, 0.8f32, 0.0f32)];
         for i in 1..5 {
-            pts.push((0.4 - i as f32 * 0.05, 0.75 - i as f32 * 0.05, 0.02 * i as f32));
+            pts.push((
+                0.4 - i as f32 * 0.05,
+                0.75 - i as f32 * 0.05,
+                0.02 * i as f32,
+            ));
         }
         for (k, base) in [5usize, 9, 13, 17].iter().enumerate() {
-            let x = 0.5 + (base - &5) as f32 * 0.04;
+            let x = 0.5 + (*base - 5) as f32 * 0.04;
             pts.push((x, 0.7, 0.0));
             pts.push((x, 0.6 - k as f32 * 0.05, 0.01));
             pts.push((x, 0.5 - k as f32 * 0.05, 0.02));
@@ -85,7 +107,7 @@ mod tests {
     fn feature_count_and_layout() {
         let feats = extract_features(&hand()).unwrap();
         assert_eq!(feats.len(), FEATURE_COUNT);
-        assert_eq!(feats.len(), 123);
+        assert_eq!(feats.len(), 126);
         // Wrist maps to the origin of the normalised block.
         assert!((feats[0]).abs() < 1e-6);
         assert!((feats[1]).abs() < 1e-6);

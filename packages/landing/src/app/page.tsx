@@ -22,7 +22,7 @@ const GITHUB = 'https://github.com/hieudoanm/signers';
 
 const PIPELINE_LINES = [
   '$ uv run extract        # dataset/*.jpg → landmarks.csv',
-  '  24 labels · 21 landmarks · 123 features per sign',
+  '  24 labels · 21 landmarks · 126 features per sign',
   '$ uv run train          # landmarks.csv → sign_model.pkl',
   '  RandomForest · 24 classes · stratified split',
   '$ uv run convert        # sign_model.pkl → model.onnx',
@@ -59,7 +59,7 @@ const FEATURES = [
   {
     icon: PiLightning,
     title: 'Fast to iterate',
-    body: 'A RandomForest on 123 features trains in seconds, so experimenting with labels, augmentation or model choice is cheap.',
+    body: 'A RandomForest on 126 features trains in seconds, so experimenting with labels, augmentation or model choice is cheap.',
   },
 ];
 
@@ -84,7 +84,7 @@ const StepCard: FC<{ title: string; body: string; snippet: string; index: number
 const STEPS = [
   {
     title: 'Extract landmarks',
-    body: 'Every JPG in the ASL alphabet dataset runs through MediaPipe Hands. The 21 landmarks are wrist-normalised and bone vectors are appended — 123 numbers per image.',
+    body: 'Every JPG in the ASL alphabet dataset runs through MediaPipe Hands. The 21 landmarks are wrist-normalised and bone vectors are appended — 126 numbers per image.',
     snippet: 'dataset/{A..Y}/*.jpg → landmarks.csv',
   },
   {
@@ -108,7 +108,7 @@ const HomePage: NextPage = () => (
       secondary={{ label: 'How it works', href: '#how-it-works' }}
       stats={[
         { value: '24', label: 'ASL letters (static signs)' },
-        { value: '123', label: 'features per sign' },
+        { value: '126', label: 'features per sign' },
         { value: '2', label: 'languages for the data contract' },
       ]}>
       <Terminal lines={PIPELINE_LINES} />

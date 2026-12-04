@@ -40,7 +40,7 @@ cd packages/pipeline/rust   && cargo test && cargo clippy --all-targets -- -D wa
   Next.js app (`output: "export"`, `basePath: "/signers"` in production) —
   no API routes, no server features.
 - `packages/data/python` and `packages/data/rust` implement the **same
-  dataset contract** (24 labels A–I/K–Y, 123 features, label-last CSV).
+  dataset contract** (24 labels A–I/K–Y, 126 features, label-last CSV).
   Any schema change must land in both — and in `signers_pipeline.features`
   (Python) / `features.rs` (Rust), which must produce identical vectors.
 - Landing `src/components/molecules/` files are byte-identical across

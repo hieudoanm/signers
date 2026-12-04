@@ -44,17 +44,27 @@ fn has_flag(args: &[String], flag: &str) -> bool {
 }
 
 fn parse_f64(args: &[String], flag: &str, default: f64) -> f64 {
-    arg_value(args, flag).and_then(|v| v.parse().ok()).unwrap_or(default)
+    arg_value(args, flag)
+        .and_then(|v| v.parse().ok())
+        .unwrap_or(default)
 }
 
 fn parse_u64(args: &[String], flag: &str, default: u64) -> u64 {
-    arg_value(args, flag).and_then(|v| v.parse().ok()).unwrap_or(default)
+    arg_value(args, flag)
+        .and_then(|v| v.parse().ok())
+        .unwrap_or(default)
 }
 
-/// Parse a CSV of feature rows. With `raw`, each row is 63 landmark floats
-/// + label and is transformed through `extract_features`; otherwise rows
-/// must already have `FEATURE_COUNT` floats + label.
+/// Parse a CSV of feature rows. With `raw`, each row holds 63 landmark
+/// floats plus a label and is transformed through `extract_features`;
+/// otherwise the file must follow the `signers-data` contract (`load_csv`
+/// validates labels and skips the header row).
 fn load_samples(path: &PathBuf, raw: bool) -> Result<Vec<(Vec<f32>, String)>, String> {
+    if !raw {
+        return signers_data::dataset::load_csv(path)
+            .map(|samples| samples.into_iter().map(|s| (s.features, s.label)).collect())
+            .map_err(|e| format!("{path:?}: {e}"));
+    }
     let text = std::fs::read_to_string(path).map_err(|e| format!("{path:?}: {e}"))?;
     let mut samples = Vec::new();
     for (row_no, line) in text.lines().enumerate() {
@@ -63,12 +73,7 @@ fn load_samples(path: &PathBuf, raw: bool) -> Result<Vec<(Vec<f32>, String)>, St
             continue;
         }
         let cols: Vec<&str> = line.split(',').collect();
-        let (n_feat, label_idx) = if raw {
-            (RAW_FEATURES, RAW_FEATURES)
-        } else {
-            (FEATURE_COUNT, FEATURE_COUNT)
-        };
-        if cols.len() != n_feat + 1 {
+        if cols.len() != RAW_FEATURES + 1 {
             // Tolerate a single header row.
             if samples.is_empty() && row_no == 0 {
                 continue;
@@ -76,27 +81,27 @@ fn load_samples(path: &PathBuf, raw: bool) -> Result<Vec<(Vec<f32>, String)>, St
             return Err(format!(
                 "{path:?}:{}: expected {} columns, got {}",
                 row_no + 1,
-                n_feat + 1,
+                RAW_FEATURES + 1,
                 cols.len()
             ));
         }
-        let floats: Result<Vec<f32>, _> = cols[..n_feat].iter().map(|c| c.trim().parse()).collect();
+        let floats: Result<Vec<f32>, _> = cols[..RAW_FEATURES]
+            .iter()
+            .map(|c| c.trim().parse())
+            .collect();
         let floats = match floats {
             Ok(v) => v,
             Err(_) if samples.is_empty() => continue, // header row
             Err(e) => return Err(format!("{path:?}:{}: bad float: {e}", row_no + 1)),
         };
-        let label = cols[label_idx].trim().to_string();
-        let features = if raw {
-            let landmarks: Vec<_> = floats
-                .chunks_exact(3)
-                .map(|c| (c[0], c[1], c[2]))
-                .collect();
-            extract_features(&landmarks)?
-        } else {
-            floats
-        };
-        samples.push((features, label));
+        let label = cols[RAW_FEATURES].trim().to_string();
+        let landmarks: Vec<_> = floats
+            .as_chunks::<3>()
+            .0
+            .iter()
+            .map(|c| (c[0], c[1], c[2]))
+            .collect();
+        samples.push((extract_features(&landmarks)?, label));
     }
     Ok(samples)
 }
@@ -124,9 +129,8 @@ fn run() -> Result<(), String> {
 
     match stage.as_str() {
         "features" => {
-            let input = PathBuf::from(
-                arg_value(rest, "--input").ok_or("features: --input required")?,
-            );
+            let input =
+                PathBuf::from(arg_value(rest, "--input").ok_or("features: --input required")?);
             let output = PathBuf::from(
                 arg_value(rest, "--output").unwrap_or_else(|| "landmarks.csv".into()),
             );
@@ -135,12 +139,9 @@ fn run() -> Result<(), String> {
             println!("wrote {} rows -> {output:?}", samples.len());
         }
         "train" => {
-            let csv = PathBuf::from(
-                arg_value(rest, "--csv").ok_or("train: --csv required")?,
-            );
-            let output = PathBuf::from(
-                arg_value(rest, "--output").unwrap_or_else(|| "model.json".into()),
-            );
+            let csv = PathBuf::from(arg_value(rest, "--csv").ok_or("train: --csv required")?);
+            let output =
+                PathBuf::from(arg_value(rest, "--output").unwrap_or_else(|| "model.json".into()));
             let samples = load_samples(&csv, false)?;
             let (model, acc) = train(
                 &samples,
@@ -150,22 +151,27 @@ fn run() -> Result<(), String> {
             )?;
             model.save(&output)?;
             println!("accuracy: {:.2}%", acc * 100.0);
-            println!("model saved -> {output:?} ({} classes)", model.classes.len());
+            println!(
+                "model saved -> {output:?} ({} classes)",
+                model.classes.len()
+            );
         }
         "infer" => {
-            let model_path = PathBuf::from(
-                arg_value(rest, "--model").ok_or("infer: --model required")?,
-            );
-            let csv = PathBuf::from(
-                arg_value(rest, "--csv").ok_or("infer: --csv required")?,
-            );
+            let model_path =
+                PathBuf::from(arg_value(rest, "--model").ok_or("infer: --model required")?);
+            let csv = PathBuf::from(arg_value(rest, "--csv").ok_or("infer: --csv required")?);
             let model = ModelFile::load(&model_path)?;
             let raw = has_flag(rest, "--raw");
             let samples = load_samples(&csv, raw)?;
             let mut correct = 0usize;
             for (i, (features, label)) in samples.iter().enumerate() {
                 let pred = model.predict(features)?;
-                let mark = if pred == *label { correct += 1; "ok" } else { "MISS" };
+                let mark = if pred == *label {
+                    correct += 1;
+                    "ok"
+                } else {
+                    "MISS"
+                };
                 println!("{i:>4}  true={label:<3} pred={pred:<3} {mark}");
             }
             if !samples.is_empty() {

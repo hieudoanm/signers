@@ -14,7 +14,7 @@ cargo build --release
 
 | Python (`signers …`) | Rust (`signers-rs …`) | Notes |
 | -------------------- | -------------------- | ----- |
-| `extract`            | `features`           | raw 63-landmark CSV rows → contract `landmarks.csv` (123 features + label). Image→landmark detection is MediaPipe — stays Python. |
+| `extract`            | `features`           | raw 63-landmark CSV rows → contract `landmarks.csv` (126 features + label). Image→landmark detection is MediaPipe — stays Python. |
 | `train`              | `train`              | smartcore `RandomForestClassifier` → serde `model.json` (portable, unlike `.pkl`) |
 | `test` (webcam)      | `infer`              | batch prediction over a CSV of feature (or `--raw` landmark) rows; the webcam loop stays Python (no mature MediaPipe Rust binding) |
 | `convert` (pkl→onnx) | —                    | `model.json` is already the portable artifact; ONNX export stays on the Python path |

@@ -1,13 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#0b1220"/>
-  <rect x="80" y="80" width="1040" height="470" rx="24" fill="#111827" stroke="#1f2937"/>
-  <g transform="translate(480,150)">
-    <rect width="240" height="330" rx="16" fill="#030712"/>
-    <path d="M40 30c-8 0-14 6-14 14v200c0 8 6 14 14 14h20V30h-20z" fill="#34d399"/>
-    <path d="M110 30c-8 0-14 6-14 14v200c0 8 6 14 14 14h20V30h-20z" fill="#34d399" opacity="0.75"/>
-    <path d="M180 30c-8 0-14 6-14 14v200c0 8 6 14 14 14h20V30h-20z" fill="#34d399" opacity="0.5"/>
-    <circle cx="120" cy="290" r="10" fill="#fbbf24"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#E6E8ED" stroke-opacity=".045"/>
+    </pattern>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1B1E26"/>
+      <stop offset="1" stop-color="#14161B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <g font-family="Arial, Helvetica, sans-serif" fill="#E6E8ED">
+    <text x="76" y="75" font-size="17" font-weight="700" letter-spacing="3">SIGNERS</text>
+    <text x="1204" y="75" text-anchor="end" font-size="12" letter-spacing="2" fill="#7D8492">HIEUDOANM.GITHUB.IO</text>
   </g>
-  <text x="600" y="560" text-anchor="middle" font-family="monospace" font-size="44" fill="#e5e7eb">signers — ASL alphabet recognition</text>
-  <text x="600" y="600" text-anchor="middle" font-family="monospace" font-size="24" fill="#9ca3af">24 letters · 123 features · Python + Rust data contract</text>
+  <path d="M76 100H1204" stroke="#E6E8ED" stroke-opacity=".18"/>
+
+  <!-- Logo -->
+  <g transform="translate(75 105) scale(0.95)">
+<g transform="translate(52.5 52.5) scale(1.2305)" fill="#E6E8ED">
+    <path d="M220.17,100,202.86,70a28,28,0,0,0-38.24-10.25,27.69,27.69,0,0,0-9,8.34L138.2,38a28,28,0,0,0-48.48,0A28,28,0,0,0,48.15,74l1.59,2.76A27.67,27.67,0,0,0,38,80.41a28,28,0,0,0-10.24,38.25l40,69.32a87.47,87.47,0,0,0,53.43,41,88.56,88.56,0,0,0,22.92,3,88,88,0,0,0,76.06-132Zm-6.66,62.64A72,72,0,0,1,81.62,180l-40-69.32a12,12,0,0,1,20.78-12L81.63,132a8,8,0,1,0,13.85-8L62,66A12,12,0,1,1,82.78,54L114,108a8,8,0,1,0,13.85-8L103.57,58h0a12,12,0,1,1,20.78-12l33.42,57.9a48,48,0,0,0-5.54,60.6,8,8,0,0,0,13.24-9A32,32,0,0,1,172.78,112a8,8,0,0,0,2.13-10.4L168.23,90A12,12,0,1,1,189,78l17.31,30A71.56,71.56,0,0,1,213.51,162.62ZM184.25,31.71A8,8,0,0,1,194,26a59.62,59.62,0,0,1,36.53,28l.33.57a8,8,0,1,1-13.85,8l-.33-.57a43.67,43.67,0,0,0-26.8-20.5A8,8,0,0,1,184.25,31.71ZM80.89,237a8,8,0,0,1-11.23,1.33A119.56,119.56,0,0,1,40.06,204a8,8,0,0,1,13.86-8,103.67,103.67,0,0,0,25.64,29.72A8,8,0,0,1,80.89,237Z"/>
+  </g>
+  </g>
+
+  <!-- Main -->
+  <g font-family="Arial, Helvetica, sans-serif" fill="#E6E8ED">
+    <text x="490" y="190" font-size="16" letter-spacing="3" fill="#7D8492">ASL RECOGNITION</text>
+    <text x="484" y="280" font-size="76" font-weight="700" letter-spacing="-4">signers</text>
+    <text x="490" y="350" font-size="23" fill="#B0B5C0">MediaPipe landmarks → classifier → ONNX —</text>
+    <text x="490" y="386" font-size="23" fill="#B0B5C0">Python, Rust, and live inference.</text>
+  </g>
+
+  <!-- Footer -->
+  <path d="M76 570H1204" stroke="#E6E8ED" stroke-opacity=".18"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#7D8492" letter-spacing="1.5">
+    <text x="76" y="598">PYTHON · RUST · TYPESCRIPT · ONNX · MIT</text>
+    <text x="1204" y="598" text-anchor="end">HIEUDOANM.GITHUB.IO/SIGNERS/</text>
+  </g>
 </svg>

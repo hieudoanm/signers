@@ -1,6 +1,6 @@
 # signers-pipeline (Rust)
 
-Rust twin of `packages/pipeline` (Python). Same stages where a native Rust
+Rust twin of `packages/pipeline/python`. Same stages where a native Rust
 backend exists; MediaPipe-bound stages stay on the Python side.
 
 ```bash

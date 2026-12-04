@@ -2,13 +2,13 @@
 
 Single source of truth for the feature layout produced by the extraction
 stage (MediaPipe Hands → ``landmarks.csv``) and consumed by training and
-inference. The Rust crate ``signers-data`` in ``packages/data/rust``
-implements the same contract — keep them in sync.
+inference. The Rust twin lives in ``packages/pipeline/rust/src/data`` —
+keep the two implementations in sync.
 """
 
-from signers_data.dataset import LandmarkSample, load_csv
-from signers_data.labels import LABELS
-from signers_data.schema import (
+from signers_pipeline.data.dataset import LandmarkSample, load_csv
+from signers_pipeline.data.labels import LABELS
+from signers_pipeline.data.schema import (
     FEATURE_COUNT,
     LABEL_COUNT,
     N_CONNECTIONS,

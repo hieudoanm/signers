@@ -1,12 +1,13 @@
 # 04 — Architecture
 
-- **`packages/pipeline/`** — `signers-pipeline` `uv` project:
+- **`packages/pipeline/python/`** — `signers-pipeline` `uv` project:
   `src/signers_pipeline/{cli,extract,features,train,realtime,convert}.py`;
   `dataset/` (JPGs), `landmarks.csv`, `models/` artifacts; `rust/` holds
   the `signers-rs` cargo twin.
-- **`packages/data/python` + `packages/data/rust`** — `signers-data` in
-  two languages: the shared contract (labels, schema, CSV loading).
-  Any schema change must land in both.
+- **Dataset contract** — `signers_pipeline.data`
+  (`src/signers_pipeline/data/`) in Python and `src/data/` in
+  `pipeline/rust`: the shared contract (labels, schema, CSV loading)
+  in two languages. Any schema change must land in both.
 - **`packages/landing/`** — `@signers/landing`, Next.js 16 static export
   (`output: "export"`), `basePath: /signers` in production.
 - **`assets/`** — canonical branding SVGs + render scripts.

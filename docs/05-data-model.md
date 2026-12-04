@@ -1,6 +1,6 @@
 # 05 — Data Model
 
-## Dataset contract (`packages/data`)
+## Dataset contract (`signers_pipeline.data` / `src/data`)
 
 `landmarks.csv` — the boundary between images and model:
 
@@ -14,7 +14,7 @@
 
 ## Image corpus
 
-`packages/pipeline/dataset/<LABEL>/*.jpg` — per-letter image folders;
+`packages/pipeline/python/dataset/<LABEL>/*.jpg` — per-letter image folders;
 `extract` consumes them into `landmarks.csv`.
 
 ## Model artifacts

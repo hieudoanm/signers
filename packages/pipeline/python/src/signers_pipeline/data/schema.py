@@ -11,7 +11,7 @@ column. The floats are, in order:
    connected landmarks.
 """
 
-from signers_data.labels import LABELS
+from signers_pipeline.data.labels import LABELS
 
 N_LANDMARKS = 21
 N_CONNECTIONS = 21

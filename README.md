@@ -13,15 +13,14 @@ Migrated from the `drive/images/jpg/asl` four-stage pipeline
 signers/
 ├── packages/
 │   ├── landing/          # @signers/landing — Next.js 16 static export → GitHub Pages
-│   └── data/
-│       ├── python/       # signers-data (uv) — labels, schema, CSV loader
-│       ├── rust/         # signers-data (cargo) — same contract, zero deps
-│   └── pipeline/        # signers-pipeline — uv project + rust/ cargo twin
+│   └── pipeline/        # signers-pipeline — uv project (extract/train/test/
+│                        #   convert) + rust/ cargo twin; dataset contract
+│                        #   lives inside as signers_pipeline.data / src/data
 ├── assets/               # (reserved for generated media)
 └── Makefile              # install / lint / test / build orchestration
 ```
 
-## Dataset contract (`packages/data`)
+## Dataset contract (`signers_pipeline.data` / `src/data`)
 
 Both implementations describe the same `landmarks.csv` produced by the
 extraction stage:
@@ -35,7 +34,9 @@ extraction stage:
   - 21 hand connections × 3 bone vectors.
 - **CSV** — `FEATURE_COUNT` feature columns followed by one label column.
 
-Keep the Python and Rust crates in sync — they are the contract.
+The contract lives inside the pipeline packages — Python:
+`src/signers_pipeline/data/`, Rust: `src/data/` in `pipeline/rust`.
+Keep the two implementations in sync — they are the contract.
 
 ## Pipeline (planned stages)
 
@@ -50,14 +51,13 @@ Keep the Python and Rust crates in sync — they are the contract.
 detection stays Python-only (no mature Rust binding).
 ² Rust `infer` is batch prediction over landmark CSVs; the webcam loop stays
 Python.
-| data       | `packages/data/`  | scaffolded  |
 | landing    | `packages/landing`| scaffolded  |
 
 ## Commands
 
 ```bash
 pnpm install                 # JS workspace (landing)
-make install                 # also uv syncs packages/data/python
+make install                 # also uv syncs packages/pipeline/python
 
 make lint / test / build     # turbo + cargo + pytest orchestration
 ```
@@ -67,7 +67,7 @@ Per-package commands live in each package's README/AGENTS.
 ## Pipeline quickstart
 
 ```bash
-cd packages/pipeline && uv sync --extra dev
+cd packages/pipeline/python && uv sync --extra dev
 uv run signers extract --dataset /path/to/asl/1-extract/dataset --output landmarks.csv
 uv run signers train   --csv landmarks.csv
 uv run signers test    --model models/sign_model.pkl   # webcam, ESC quits

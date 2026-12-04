@@ -11,8 +11,9 @@ from pathlib import Path
 
 import joblib
 import numpy as np
-from signers_data import FEATURE_COUNT
 from skl2onnx import to_onnx
+
+from signers_pipeline.data import FEATURE_COUNT
 
 
 def run(

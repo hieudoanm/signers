@@ -5,14 +5,14 @@
 ```bash
 pnpm install && make install
 make lint && make test && make build
-cd packages/pipeline && uv sync --extra dev && uv run pytest -q
+cd packages/pipeline/python && uv sync --extra dev && uv run pytest -q
 cd packages/pipeline/rust && cargo test && cargo clippy --all-targets -- -D warnings
 ```
 
 ## Pipeline runs
 
 ```bash
-cd packages/pipeline
+cd packages/pipeline/python
 uv run signers extract --dataset dataset --output landmarks.csv
 uv run signers train   --csv landmarks.csv
 uv run signers test    --model models/sign_model.pkl   # ESC quits

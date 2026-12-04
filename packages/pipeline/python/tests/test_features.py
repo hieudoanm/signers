@@ -3,8 +3,8 @@
 from types import SimpleNamespace
 
 import pytest
-from signers_data import FEATURE_COUNT, N_LANDMARKS
 
+from signers_pipeline.data import FEATURE_COUNT, N_LANDMARKS
 from signers_pipeline.features import HAND_CONNECTIONS, extract_features
 
 

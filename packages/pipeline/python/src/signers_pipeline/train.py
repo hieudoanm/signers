@@ -11,10 +11,11 @@ from pathlib import Path
 
 import joblib
 import numpy as np
-from signers_data import load_csv
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, classification_report
 from sklearn.model_selection import train_test_split
+
+from signers_pipeline.data import load_csv
 
 
 def run(

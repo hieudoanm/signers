@@ -3,7 +3,7 @@
 Iterates ``<dataset>/<LABEL>/*.jpg``, runs MediaPipe HandLandmarker (tasks
 API, mediapipe >= 1.0) on each image, and writes one CSV row per detected
 hand: ``FEATURE_COUNT`` feature columns followed by the label (the
-`signers-data` contract).
+`signers_pipeline.data` contract).
 
 Requires a hand-landmarker model file (``hand_landmarker.task``); download
 from <https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task>
@@ -19,9 +19,9 @@ from pathlib import Path
 import cv2
 import mediapipe as mp
 from mediapipe.tasks.python import BaseOptions, vision
-from signers_data import FEATURE_COUNT, LABELS
 from tqdm import tqdm
 
+from signers_pipeline.data import FEATURE_COUNT, LABELS
 from signers_pipeline.features import extract_features
 
 DEFAULT_LANDMARKER = "models/hand_landmarker.task"

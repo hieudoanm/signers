@@ -358,17 +358,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "signers-data"
-version = "0.1.0"
-
-[[package]]
 name = "signers-pipeline"
 version = "0.1.0"
 dependencies = [
  "rand",
  "serde",
  "serde_json",
- "signers-data",
  "smartcore",
  "tempfile",
 ]

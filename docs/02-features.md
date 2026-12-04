@@ -1,6 +1,6 @@
 # 02 — Features
 
-## Pipeline (`packages/pipeline`, `signers` CLI)
+## Pipeline (`packages/pipeline/python`, `signers` CLI)
 
 - `extract` — `dataset/<LABEL>/*.jpg` → MediaPipe Hands → `landmarks.csv`.
 - `train` — `landmarks.csv` → stratified split → RandomForest →
@@ -18,10 +18,11 @@
 - `train` — smartcore RandomForest → `model.json`.
 - `infer` — batch prediction over feature (or `--raw`) CSV rows.
 
-## Dataset contract (`packages/data`)
+## Dataset contract (`signers_pipeline.data` / `src/data`)
 
-- `signers-data` (Python + Rust) — labels (24 letters), feature-layout
-  constants, CSV loader; the single source of truth for `landmarks.csv`.
+- Python `src/signers_pipeline/data/` + Rust `src/data/` — labels
+  (24 letters), feature-layout constants, CSV loader; the single source
+  of truth for `landmarks.csv`, kept in sync across both languages.
 
 ## Landing (`packages/landing`)
 
@@ -30,7 +31,7 @@
 
 ## Bundled data
 
-- `packages/pipeline/dataset/` — ASL alphabet JPGs.
-- `packages/pipeline/landmarks.csv` — extracted 126-feature dataset.
-- `packages/pipeline/models/` — `sign_model.pkl` +
+- `packages/pipeline/python/dataset/` — ASL alphabet JPGs.
+- `packages/pipeline/python/landmarks.csv` — extracted 126-feature dataset.
+- `packages/pipeline/python/models/` — `sign_model.pkl` +
   `hand_landmarker.task`.

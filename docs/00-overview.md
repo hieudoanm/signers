@@ -16,11 +16,12 @@ Product vision and scope for `signers`.
   scale-normalised coordinates + bone vectors). A classifier learns
   letter → vector; inference runs the same transform on webcam frames.
 - **Surfaces (current):**
-  - `packages/pipeline` — `signers` CLI (Python/`uv`): extract → train →
+  - `packages/pipeline/python` — `signers` CLI (Python/`uv`): extract → train →
     test → convert.
   - `packages/pipeline/rust` — `signers-rs` cargo twin
     (features/train/infer).
-  - `packages/data/{python,rust}` — shared dataset contract.
+  - `signers_pipeline.data` / `src/data` — shared dataset contract
+    (lives inside the pipeline packages).
   - `packages/landing` — Next.js static-export site → GitHub Pages.
   - `scripts/` — operator helpers for pipeline runs.
 - **Scope boundary:** classical RandomForest baseline today; artifact

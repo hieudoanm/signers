@@ -4,7 +4,8 @@
 
 - `signers` CLI with all four stages (extract/train/test/convert).
 - `signers-rs` Rust twin (features/train/infer) + `model.json`.
-- `signers-data` contract in Python and Rust.
+- Dataset contract merged into the pipeline packages
+  (`signers_pipeline.data` / `src/data`).
 - Bundled dataset (`dataset/`), `landmarks.csv`, `sign_model.pkl`,
   `hand_landmarker.task`.
 - Landing scaffold → GitHub Pages.

@@ -14,7 +14,7 @@
 use std::path::PathBuf;
 use std::process::ExitCode;
 
-use signers_data::schema::{FEATURE_COUNT, N_LANDMARKS};
+use signers_pipeline::data::schema::{FEATURE_COUNT, N_LANDMARKS};
 use signers_pipeline::features::extract_features;
 use signers_pipeline::model::{ModelFile, train};
 
@@ -57,11 +57,11 @@ fn parse_u64(args: &[String], flag: &str, default: u64) -> u64 {
 
 /// Parse a CSV of feature rows. With `raw`, each row holds 63 landmark
 /// floats plus a label and is transformed through `extract_features`;
-/// otherwise the file must follow the `signers-data` contract (`load_csv`
+/// otherwise the file must follow the `signers_pipeline.data` contract (`load_csv`
 /// validates labels and skips the header row).
 fn load_samples(path: &PathBuf, raw: bool) -> Result<Vec<(Vec<f32>, String)>, String> {
     if !raw {
-        return signers_data::dataset::load_csv(path)
+        return signers_pipeline::data::dataset::load_csv(path)
             .map(|samples| samples.into_iter().map(|s| (s.features, s.label)).collect())
             .map_err(|e| format!("{path:?}: {e}"));
     }

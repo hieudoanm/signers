@@ -898,18 +898,6 @@ wheels = [
 ]
 
 [[package]]
-name = "signers-data"
-version = "0.1.0"
-source = { editable = "../data/python" }
-
-[package.metadata]
-requires-dist = [
-    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0" },
-    { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.14" },
-]
-provides-extras = ["dev"]
-
-[[package]]
 name = "signers-pipeline"
 version = "0.1.0"
 source = { editable = "." }
@@ -920,7 +908,6 @@ dependencies = [
     { name = "onnx" },
     { name = "opencv-python" },
     { name = "scikit-learn" },
-    { name = "signers-data" },
     { name = "skl2onnx" },
     { name = "tqdm" },
 ]
@@ -941,7 +928,6 @@ requires-dist = [
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.14" },
     { name = "scikit-learn", specifier = ">=1.6" },
-    { name = "signers-data", editable = "../data/python" },
     { name = "skl2onnx", specifier = ">=1.17" },
     { name = "tqdm", specifier = ">=4.66" },
 ]

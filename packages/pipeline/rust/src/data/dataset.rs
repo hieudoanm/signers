@@ -8,8 +8,8 @@ use std::fs;
 use std::io;
 use std::path::Path;
 
-use crate::labels::LABELS;
-use crate::schema::FEATURE_COUNT;
+use crate::data::labels::LABELS;
+use crate::data::schema::FEATURE_COUNT;
 
 /// One extracted sign sample.
 #[derive(Debug, Clone, PartialEq)]

@@ -4,7 +4,7 @@ Pure Python — no MediaPipe import — so the transform is unit-testable and
 reusable by every stage. Each landmark only needs ``.x``/``.y``/``.z``
 attributes (MediaPipe ``NormalizedLandmark`` satisfies this).
 
-Output layout (126 floats, matching `signers_data.FEATURE_COUNT`):
+Output layout (126 floats, matching `signers_pipeline.data.FEATURE_COUNT`):
 
 1. 21 landmarks × 3 — mirrored in X (``x → 1 − x`` to match webcam
    mirroring), expressed relative to the wrist (landmark 0) and divided by
@@ -19,7 +19,7 @@ import math
 from collections.abc import Sequence
 from typing import Protocol
 
-from signers_data import FEATURE_COUNT, N_CONNECTIONS, N_LANDMARKS
+from signers_pipeline.data import FEATURE_COUNT, N_CONNECTIONS, N_LANDMARKS
 
 
 class LandmarkLike(Protocol):

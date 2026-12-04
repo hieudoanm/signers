@@ -2,7 +2,7 @@
 
 There is no HTTP/service API. The contracts are the pipeline CLIs.
 
-## `signers` (Python — `packages/pipeline`)
+## `signers` (Python — `packages/pipeline/python`)
 
 | Command | Key args | Input → Output |
 | ------- | -------- | -------------- |
@@ -21,7 +21,8 @@ There is no HTTP/service API. The contracts are the pipeline CLIs.
 
 ## Contract notes
 
-- `landmarks.csv` schema is owned by `packages/data` — 126 features +
-  `label`; both languages must agree.
+- `landmarks.csv` schema is owned by the in-pipeline contract
+  (`signers_pipeline.data` / `src/data`) — 126 features + `label`;
+  both languages must agree.
 - `model.json` = `{classes, n_features, forest}` — numeric labels encoded
   to `u32` class indices with the class table alongside.

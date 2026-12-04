@@ -3,9 +3,9 @@
 //! Identical transform to the Python side: mirror X, express each of the
 //! 21 landmarks relative to the wrist and divide by the wrist→middle-MCP
 //! distance, then append the 21 hand-connection bone vectors. Output is
-//! `signers_data::schema::FEATURE_COUNT` (126) floats.
+//! `crate::data::schema::FEATURE_COUNT` (126) floats.
 
-use signers_data::schema::{FEATURE_COUNT, N_CONNECTIONS, N_LANDMARKS};
+use crate::data::schema::{FEATURE_COUNT, N_CONNECTIONS, N_LANDMARKS};
 
 /// A landmark as `(x, y, z)` — matches MediaPipe's normalized coords.
 pub type Landmark = (f32, f32, f32);

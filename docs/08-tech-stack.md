@@ -5,11 +5,11 @@
 - **Node 26 + pnpm 12 + Turborepo** — `packages/landing` (`@signers/*`).
 - **Next.js 16 static export** (`output: "export"`), React 19,
   Tailwind + DaisyUI.
-- **Python + `uv`** — `packages/pipeline`, `packages/data/python`;
-  sklearn (RandomForest), joblib, mediapipe (tasks API), opencv,
-  skl2onnx, numpy/pandas via `signers-data`.
-- **Rust + cargo** — `packages/data/rust`, `packages/pipeline/rust`
-  (smartcore RandomForest, serde JSON artifacts).
+- **Python + `uv`** — `packages/pipeline/python` (contract in
+  `signers_pipeline.data`); sklearn (RandomForest), joblib, mediapipe
+  (tasks API), opencv, skl2onnx, numpy/pandas.
+- **Rust + cargo** — `packages/pipeline/rust` (contract in `src/data/`;
+  smartcore RandomForest, serde JSON artifacts).
 - **MediaPipe HandLandmarker** (`hand_landmarker.task`) — image →
   landmarks; Python-only stage.
 

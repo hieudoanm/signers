@@ -10,27 +10,25 @@ Migrated from `drive/images/jpg/asl` (extract/train/test/convert pipeline).
 signers/
 ├── packages/
 │   ├── landing/          # @signers/landing — Next.js 16 static export → GitHub Pages
-│   └── data/
-│       ├── python/       # signers-data (uv project, src layout)
-│       ├── rust/         # signers-data (cargo crate, zero deps + tempfile dev-dep)
-│   └── pipeline/         # signers-pipeline — uv project (extract/train/test/convert)
-│       └── rust/         #   + cargo crate signers-rs (features/train/infer twin)
+│   └── pipeline/         # model-development pipeline → model artifacts
+│       ├── python/       # signers-pipeline (uv): extract/train/test/convert
+│       │   └── src/signers_pipeline/data/  # dataset contract (Python)
+│       └── rust/         # signers-rs (cargo twin: features/train/infer)
+│           └── src/data/               # dataset contract (Rust)
 ├── assets/               # generated media (gitignored outputs welcome)
 ├── Makefile              # install / lint / test / build
-└── .github/workflows/    # CI: landing, data-python, data-rust
+└── .github/workflows/    # CI: landing, pipeline (py+rs)
 ```
 
 ## Commands
 
 ```bash
 pnpm install                    # JS workspace (landing only)
-make install                    # + uv sync in packages/data/python
+make install                    # + uv sync in packages/pipeline/python
 
 pnpm dev|build|lint|test|typecheck|format   # turbo across packages/landing
 
-cd packages/data/python && uv sync --extra dev && uv run pytest -q
-cd packages/data/rust   && cargo test && cargo clippy --all-targets -- -D warnings
-cd packages/pipeline        && uv sync --extra dev && uv run signers --help
+cd packages/pipeline/python && uv sync --extra dev && uv run signers --help
 cd packages/pipeline/rust   && cargo test && cargo clippy --all-targets -- -D warnings
 ```
 
@@ -39,10 +37,12 @@ cd packages/pipeline/rust   && cargo test && cargo clippy --all-targets -- -D wa
 - pnpm 12 + Node 26 + Turborepo; `packages/landing` is a static-export
   Next.js app (`output: "export"`, `basePath: "/signers"` in production) —
   no API routes, no server features.
-- `packages/data/python` and `packages/data/rust` implement the **same
-  dataset contract** (24 labels A–I/K–Y, 126 features, label-last CSV).
-  Any schema change must land in both — and in `signers_pipeline.features`
-  (Python) / `features.rs` (Rust), which must produce identical vectors.
+- The dataset contract lives inside the pipeline packages:
+  `signers_pipeline.data` (Python, `src/signers_pipeline/data/`) and
+  `src/data/` in `pipeline/rust` implement the **same** contract
+  (24 labels A–I/K–Y, 126 features, label-last CSV). Any schema change
+  must land in both — and in `signers_pipeline.features` (Python) /
+  `features.rs` (Rust), which must produce identical vectors.
 - Landing `src/components/molecules/` files are byte-identical across
   `hieudoanm/*/packages/landing` repos — do not fork; pass content via props.
 - Git hooks (when installed): `.husky/pre-commit` runs lint-staged

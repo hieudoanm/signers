@@ -14,7 +14,6 @@ name = "signers-rs"
 path = "src/main.rs"
 
 [dependencies]
-signers-data = { path = "../../data/rust" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 smartcore = { version = "0.7.0", features = ["serde"] }

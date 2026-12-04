@@ -12,8 +12,8 @@ import csv
 from dataclasses import dataclass
 from pathlib import Path
 
-from signers_data.labels import LABELS
-from signers_data.schema import FEATURE_COUNT
+from signers_pipeline.data.labels import LABELS
+from signers_pipeline.data.schema import FEATURE_COUNT
 
 _KNOWN_LABELS = frozenset(LABELS)
 

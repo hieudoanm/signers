@@ -10,9 +10,9 @@ use std::collections::HashMap;
 use std::fs;
 use std::path::Path;
 
+use crate::data::schema::FEATURE_COUNT;
 use rand::prelude::*;
 use serde::{Deserialize, Serialize};
-use signers_data::schema::FEATURE_COUNT;
 use smartcore::ensemble::random_forest_classifier::{
     RandomForestClassifier, RandomForestClassifierParameters,
 };

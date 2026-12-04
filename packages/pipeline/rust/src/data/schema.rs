@@ -4,7 +4,7 @@
 //! 21 MediaPipe hand landmarks × 3 wrist-normalised coordinates, then
 //! 21 hand connections × 3 bone vectors.
 
-use crate::labels::LABELS;
+use crate::data::labels::LABELS;
 
 /// MediaPipe hand landmarks per frame.
 pub const N_LANDMARKS: usize = 21;

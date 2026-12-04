@@ -1,6 +1,6 @@
 import pytest
 
-from signers_data import FEATURE_COUNT, LandmarkSample, load_csv
+from signers_pipeline.data import FEATURE_COUNT, LandmarkSample, load_csv
 
 
 def _row(label: str = "A") -> list[str]:

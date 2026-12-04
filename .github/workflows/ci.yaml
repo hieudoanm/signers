@@ -20,6 +20,7 @@ jobs:
   landing-build:
     name: Landing - Build
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -55,17 +56,23 @@ jobs:
         working-directory: packages/landing
         run: pnpm run build
 
+      - name: Disable Jekyll
+        working-directory: packages/landing
+        run: touch out/.nojekyll
+
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/master'
         uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: packages/landing/out
+          retention-days: 1
 
   landing-deploy:
     name: Landing - Deploy Page
     needs: landing-build
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
       pages: write
@@ -77,6 +84,7 @@ jobs:
   data-python:
     name: Data (Python) - Lint & Test
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: packages/data/python
@@ -91,6 +99,8 @@ jobs:
 
       - name: Install uv
         uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
 
       - name: Sync dependencies
         run: uv sync --extra dev
@@ -102,8 +112,9 @@ jobs:
         run: uv run pytest -q
 
   pipeline:
-    name: Pipeline - Lint & Test
+    name: Pipeline - Lint, Test & Smoke
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: packages/pipeline
@@ -118,6 +129,8 @@ jobs:
 
       - name: Install uv
         uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
 
       - name: Sync dependencies
         run: uv sync --extra dev
@@ -131,9 +144,13 @@ jobs:
       - name: CLI smoke
         run: uv run signers --help
 
+      - name: Train smoke (bundled landmarks.csv)
+        run: uv run signers train --csv landmarks.csv --output /tmp/sign_model.pkl
+
   pipeline-rust:
     name: Pipeline (Rust) - Lint & Test
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: packages/pipeline/rust
@@ -147,7 +164,7 @@ jobs:
           components: rustfmt, clippy
 
       - name: Cache cargo
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@v2.9.3
         with:
           workspaces: packages/pipeline/rust
 
@@ -158,11 +175,12 @@ jobs:
         run: cargo clippy --all-targets -- -D warnings
 
       - name: Test
-        run: cargo test
+        run: cargo test --locked
 
   data-rust:
     name: Data (Rust) - Lint & Test
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: packages/data/rust
@@ -176,7 +194,7 @@ jobs:
           components: rustfmt, clippy
 
       - name: Cache cargo
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@v2.9.3
         with:
           workspaces: packages/data/rust
 
@@ -187,4 +205,4 @@ jobs:
         run: cargo clippy --all-targets -- -D warnings
 
       - name: Test
-        run: cargo test
+        run: cargo test --locked
